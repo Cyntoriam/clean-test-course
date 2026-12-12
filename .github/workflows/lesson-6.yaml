@@ -16,7 +16,22 @@ jobs:
       - name: Run functional tests
         run: npm test -- --coverage --watchAll=false
   deploy:
-    needs: [function_test]
+     acceptance_test:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    container: cypress/included:10.3.0
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: cypress run --config-file=cypress.config.js
+      - uses: actions/upload-artifact@v4.6.2
+        if: always()
+        with:
+          name: cypress-videos
+          path: frontend/cypress/videos
+          needs: [function_test]
     runs-on: ubuntu-latest
     defaults:
       run:

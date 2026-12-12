@@ -11,6 +11,8 @@ describe('Hits Home Page', () => {
     );
   });
   it('shows the Menu items', () => {
+    cy.visit('https://hangryhippo.quantic.host/');
+
     //Check for the Appeteasers menu item
     cy.get('[data-testid=category-item]')
       .should('be.visible')
@@ -20,6 +22,16 @@ describe('Hits Home Page', () => {
     cy.get('[data-testid=category-item]')
       .should('be.visible')
       .and('contain', 'Handhelds');
+
+    cy.contains('Handhelds').click();
+    cy.contains('Cheese Burger');
+    cy.contains('Fajita Tacos');
+
+    cy.contains('Appeteasers').click();
+    cy.contains('Tater Tots');
+    cy.contains('Buffalo Wings');
+    cy.contains('Cheese Burger').should('not.exist');
+    cy.contains('Fajita Tacos').should('not.exist');
   });
 });
 

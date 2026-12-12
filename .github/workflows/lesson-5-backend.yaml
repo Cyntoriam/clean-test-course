@@ -3,8 +3,11 @@ name: Lesson 5 SAST
 on:
   push:
     branches:
+      - main
       - lesson-5
-jobs: security_test:
+  workflow_dispatch:
+jobs:
+  security_test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +41,7 @@ jobs: security_test:
           pip install pytest django_mock_queries six coverage
       - name: Unit Tests
         run: |
-          coverage run -m --source=./hangry_api pytest
+          coverage run --source=./hangry_api -m pytest
           coverage report
   deploy:
     needs: [build_and_test]

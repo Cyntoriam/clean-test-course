@@ -48,7 +48,7 @@ jobs:
           coverage run --source=./hangry_api -m pytest
           coverage report
   deploy:
-    needs: [build_and_test]
+    needs: [build_and_test, security_test]
     runs-on: ubuntu-latest
     defaults:
       run:

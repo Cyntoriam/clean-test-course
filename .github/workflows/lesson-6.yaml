@@ -16,7 +16,19 @@ jobs:
       - name: Run functional tests
         run: npm test -- --coverage --watchAll=false
   deploy:
-     acceptance_test:
+    needs: [function_test]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install && npm run build
+      - name: Generate deployment package
+        run: zip -r deploy.zip build Dockerfile
+      - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk'
+        run: echo Placeholder for Deployment
+  acceptance_test:
     needs: [deploy]
     runs-on: ubuntu-latest
     container: cypress/included:10.3.0
@@ -31,18 +43,6 @@ jobs:
         with:
           name: cypress-videos
           path: frontend/cypress/videos
-          needs: [function_test]
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm install && npm run build
-      - name: Generate deployment package
-        run: zip -r deploy.zip build Dockerfile
-      - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk'
-        run: echo Placeholder for Deployment
   security_test:
     needs: [deploy]
     runs-on: ubuntu-latest
